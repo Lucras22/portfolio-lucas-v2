@@ -121,3 +121,14 @@
     p { color: #a1a1aa; font-size: 0.9rem; line-height: 1.5; margin: 0; }
   }
 }
+.project-card .card-image .card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 20%, rgba(50, 205, 50, 0.15), #0d0d0f 70%);
+  transition: 0.5s;
+
+  i { font-size: 4rem; color: #32CD32; opacity: 0.85; }
+}

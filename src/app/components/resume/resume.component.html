@@ -10,6 +10,25 @@
     <div class="row mb-5">
       <div class="col-12">
         <h3 class="resume-header">
+          <i class="bi bi-briefcase-fill"></i> Experiência
+        </h3>
+        <div class="resume-timeline">
+          @for (item of experience; track item.title) {
+            <div class="resume-item">
+              <div class="dot pulse"></div>
+              <span class="year-badge">{{ item.year }}</span>
+              <h4>{{ item.title }}</h4>
+              <p class="inst">{{ item.institution }}</p>
+              <p class="text">{{ item.description }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="row mb-5">
+      <div class="col-12">
+        <h3 class="resume-header">
           <i class="bi bi-mortarboard-fill"></i> Educação
         </h3>
         <div class="resume-timeline">
