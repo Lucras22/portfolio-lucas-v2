@@ -16,7 +16,7 @@ export class ContactComponent {
   sentSuccess = signal(false);
 
   // Link do WhatsApp com mensagem inicial
-  whatsappUrl = "https://wa.me/558881092374?text=Olá Lucas, vi seu portfólio e gostaria de conversar sobre um projeto.";
+  whatsappUrl = "https://wa.me/5588982146866?text=Olá Lucas, vi seu portfólio e gostaria de conversar sobre um projeto.";
 
   async onSubmit(form: any) {
     this.isSending.set(true);
