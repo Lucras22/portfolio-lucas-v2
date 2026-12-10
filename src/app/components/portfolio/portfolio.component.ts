@@ -5,9 +5,10 @@ import { fadeInAnimation } from '../../animations';
 interface Project {
   title: string;
   description: string;
-  image: string;
-  github?: string; // Alterado para opcional com o "?"
-  demo?: string;   // Já era opcional
+  icon: string;
+  image?: string;
+  github?: string;
+  demo?: string;
   tags: string[];
 }
 
@@ -22,55 +23,44 @@ interface Project {
 export class PortfolioComponent {
   projects = signal<Project[]>([
     {
-      title: 'Genesis HiTech',
-      description: 'Ecosistema tecnológico fundado para desenvolver soluções disruptivas em Hardware e Software. Lidero uma equipe multidisciplinar focada em transformar desafios complexos in sistemas inteligentes e automatizados para o mercado de tecnologia.',
-      image: 'assets/logo.png',
-      github: 'https://github.com/GENESIS-HITECH-GIT', 
-      demo: 'https://genesishitech.com/',
-      tags: ['Startup', 'Liderança', 'TEC']
+      title: 'Páginas de vendas e funis',
+      description: 'Desenvolvimento de páginas de vendas e funis completos (front, upsell, downsell e thanks) com foco em velocidade, conversão e integração com as plataformas de checkout.',
+      icon: 'bi-funnel',
+      tags: ['Conversão', 'Front-end', 'Checkout']
     },
     {
-      title: 'Projeto IrrigaClima',
-      description: 'Fornece dados meteorológicos em tempo real (umidade, temperatura, pressão, UV) e integra um sistema automatizado de irrigação para otimizar o uso da água na agricultura familiar.',
-      image: 'assets/irrigaclima.png',
-      github: 'https://github.com/Lucras22/IrrigaClima-embedded-system-project',
-      tags: ['ESP32', 'Meteorologia', 'Automação']
+      title: 'Plataforma de pós-venda e rastreio',
+      description: 'Plataforma que centraliza suporte, régua de comunicação por e-mail e rastreio de pedidos, integrada a plataformas de pagamento e de entrega. Sob minha responsabilidade.',
+      icon: 'bi-box-seam',
+      tags: ['Pós-venda', 'Automação', 'APIs']
     },
     {
-      title: 'Saída Escolar Automatizada',
-      description: 'Utiliza um ESP32 como central Wi-Fi para criar uma interface web local, permitindo que coordenadores controlem e liberem as turmas de forma organizada e remota.',
-      image: 'assets/aspseur.png',
-      github: 'https://github.com/Lucras22/automacao_processodesaidaescolar',
-      tags: ['Network', 'Web Server', 'ESP32']
+      title: 'Painel interno de operação',
+      description: 'Painel que organiza o portfólio de produtos, avisos de página, monitoramento de URLs e rotinas automáticas, com deploy automatizado.',
+      icon: 'bi-speedometer2',
+      tags: ['Node.js', 'Python', 'CI/CD']
     },
     {
-      title: 'Projeto SafeHome_IoT',
-      description: 'Sistema de automação residencial focado em segurança. Integra diversos sensores e dispositivos conectados a um Bot no Telegram para alertas e controle em tempo real.',
-      image: 'assets/safe.png',
-      github: 'https://github.com/Lucras22/SafeHome_IoT',
-      tags: ['Segurança', 'IoT', 'Telegram API']
+      title: 'Site institucional The NorthScale',
+      description: 'Site novo da empresa, com painel de gestão e blog, rodando em VPS próprio com HTTPS por subdomínio.',
+      icon: 'bi-globe2',
+      tags: ['Ionic', 'Django', 'PostgreSQL']
     },
     {
-      title: 'Hidro-Webnia',
-      description: 'Solução hidropônica com monitoramento contínuo de nutrientes e pH via sensores. Foco em aumentar a rentabilidade e supervisão precisa do cultivo.',
-      image: 'assets/hidrowebnia.png',
-      github: 'https://github.com/Lucras22',
-      demo: 'https://hidrowebnia.ifce.edu.br/',
-      tags: ['C++', 'Hidroponia', 'Web']
+      title: 'Linktree pessoal',
+      description: 'Página de links do meu Instagram @dev.lucasgalindo, feita em Angular.',
+      icon: 'bi-link-45deg',
+      github: 'https://github.com/Lucras22/meu-linktree',
+      demo: 'https://linktree-galindo.onrender.com/',
+      tags: ['Angular', 'SCSS', 'Render']
     },
     {
-      title: 'Estação Meteorológica',
-      description: 'Estação de baixo custo para monitoramento climático em tempo real. Ideal para pesquisas e agricultura, cobrindo desde o esquemático até a montagem final.',
-      image: 'assets/estacao.png',
-      github: 'https://github.com/Lucras22/',
-      tags: ['Hardware', 'Sensores', 'C++']
-    },
-    {
-      title: 'Estufas Automatizadas',
-      description: 'Controle de qualidade de água e ambiente para tanques e estufas. Gerencia válvulas e irrigação via relés com horários programados e monitoramento via Telegram.',
-      image: 'assets/estufas.png',
-      github: 'https://github.com/Lucras22/Estufa_Aquacultura_Hidroponia_Salobra',
-      tags: ['Aquacultura', 'Relés', 'Telegram']
+      title: 'Este portfólio',
+      description: 'Portfólio pessoal em Angular, com seções de sobre, habilidades, experiência, projetos e contato.',
+      icon: 'bi-person-workspace',
+      github: 'https://github.com/Lucras22/portfolio-lucas-v2',
+      demo: 'https://portfolio-lucas-v2.onrender.com/',
+      tags: ['Angular', 'Bootstrap', 'SCSS']
     }
   ]);
 }

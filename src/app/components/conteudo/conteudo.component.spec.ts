@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { GenesisHitechComponent } from './genesis-hitech.component';
+import { ConteudoComponent } from './conteudo.component';
 
-describe('GenesisHitechComponent', () => {
-  let component: GenesisHitechComponent;
-  let fixture: ComponentFixture<GenesisHitechComponent>;
+describe('ConteudoComponent', () => {
+  let component: ConteudoComponent;
+  let fixture: ComponentFixture<ConteudoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [GenesisHitechComponent]
+      imports: [ConteudoComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(GenesisHitechComponent);
+    fixture = TestBed.createComponent(ConteudoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

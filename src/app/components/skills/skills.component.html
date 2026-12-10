@@ -7,45 +7,19 @@
     </div>
 
     <div class="skills-container">
-      <div class="skill-category">
-        <h3><i class="bi bi-chip"></i> Hardware & Embedded</h3>
-        <div class="skills-grid">
-          @for (skill of hardwareSkills(); track skill.name) {
-            <div class="skill-card">
-              <i [class]="'bi ' + skill.icon"></i>
-              <div class="skill-info">
-                <span class="skill-name">{{ skill.name }}</span>
-                <div class="skill-bar-bg">
-                  <div class="skill-bar-fill" 
-                       [style.width]="barsAnimated() ? skill.level + '%' : '0%'">
-                  </div>
-                </div>
+      @for (group of groups(); track group.title) {
+        <div class="skill-category">
+          <h3><i class="bi" [ngClass]="group.icon"></i> {{ group.title }}</h3>
+          <div class="chip-grid">
+            @for (skill of group.skills; track skill.name) {
+              <div class="chip">
+                <i class="bi" [ngClass]="skill.icon"></i>
+                <span>{{ skill.name }}</span>
               </div>
-              <span class="skill-perc">{{ skill.level }}%</span>
-            </div>
-          }
+            }
+          </div>
         </div>
-      </div>
-
-      <div class="skill-category">
-        <h3><i class="bi bi-code-slash"></i> Software & Cloud</h3>
-        <div class="skills-grid">
-          @for (skill of softwareSkills(); track skill.name) {
-            <div class="skill-card">
-              <i [class]="'bi ' + skill.icon"></i>
-              <div class="skill-info">
-                <span class="skill-name">{{ skill.name }}</span>
-                <div class="skill-bar-bg">
-                  <div class="skill-bar-fill software" 
-                       [style.width]="barsAnimated() ? skill.level + '%' : '0%'">
-                  </div>
-                </div>
-              </div>
-              <span class="skill-perc">{{ skill.level }}%</span>
-            </div>
-          }
-        </div>
-      </div>
+      }
     </div>
 
     <div class="soft-skills-section">
@@ -53,7 +27,7 @@
       <div class="soft-grid">
         @for (skill of softSkills(); track skill.name) {
           <div class="soft-tag">
-            <i [class]="'bi ' + skill.icon"></i>
+            <i class="bi" [ngClass]="skill.icon"></i>
             <span>{{ skill.name }}</span>
           </div>
         }

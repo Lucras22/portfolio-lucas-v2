@@ -7,7 +7,7 @@ interface ResumeItem {
   year: string;
   institution: string;
   description: string;
-  type: 'education' | 'course';
+  type: 'experience' | 'education' | 'course';
   link?: string;
   hours?: string;
   image?: string;
@@ -22,14 +22,17 @@ interface ResumeItem {
   animations: [fadeInAnimation]
 })
 export class ResumeComponent {
-  education: ResumeItem[] = [
+  experience: ResumeItem[] = [
     {
-      title: 'Análise e Desenvolvimento de Sistemas',
-      year: '2025 - Presente',
-      institution: 'IFCE - Campus Boa Viagem',
-      description: 'Graduando em ADS. Foco em arquitetura de software, sistemas embarcados e inovação tecnológica.',
-      type: 'education'
-    },
+      title: 'Dev Sênior',
+      year: 'Atual',
+      institution: 'The NorthScale',
+      description: 'Desenvolvimento de páginas de vendas, funis e integrações com plataformas de checkout. Responsável por plataformas internas de pós-venda e operação. Liderança do time de desenvolvimento.',
+      type: 'experience'
+    }
+  ];
+
+  education: ResumeItem[] = [
     {
       title: 'Técnico em Informática',
       year: '2022 - 2024',

@@ -15,8 +15,8 @@ export class ContactComponent {
   isSending = signal(false);
   sentSuccess = signal(false);
 
-  // Link do WhatsApp com mensagem personalizada para Freelas de IoT
-  whatsappUrl = "https://wa.me/558881092374?text=Olá Lucas, vi seu portfólio e gostaria de um orçamento para um projeto de Automação com Hardware/IoT.";
+  // Link do WhatsApp com mensagem inicial
+  whatsappUrl = "https://wa.me/558881092374?text=Olá Lucas, vi seu portfólio e gostaria de conversar sobre um projeto.";
 
   async onSubmit(form: any) {
     this.isSending.set(true);

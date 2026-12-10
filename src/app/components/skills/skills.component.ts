@@ -1,11 +1,15 @@
-import { Component, signal, HostListener, ElementRef, OnInit } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { trigger, transition, style, animate } from '@angular/animations';
 
 interface Skill {
   name: string;
-  level: number;
   icon: string;
+}
+
+interface SkillGroup {
+  title: string;
+  icon: string;
+  skills: Skill[];
 }
 
 @Component({
@@ -13,63 +17,56 @@ interface Skill {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './skills.component.html',
-  styleUrl: './skills.component.scss',
-  animations: [
-    trigger('skillAnimation', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(20px)' }),
-        animate('500ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
-      ])
-    ])
-  ]
+  styleUrl: './skills.component.scss'
 })
-export class SkillsComponent implements OnInit {
-  // 1. Deixamos como TRUE por padrão para os dados existirem, 
-  // mas controlamos a animação das barras separadamente.
-  showContent = signal(true); 
-  barsAnimated = signal(false);
-
-  hardwareSkills = signal<Skill[]>([
-    { name: 'Microcontroladores', level: 75, icon: 'bi-cpu' },
-    { name: 'Criação de PCB', level: 55, icon: 'bi-motherboard' },
-    { name: 'Sensores', level: 80, icon: 'bi-radar' },
-    { name: 'Eletrônica Digital', level: 25, icon: 'bi-toggle-on' }
-  ]);
-
-  softwareSkills = signal<Skill[]>([
-    { name: 'C / C++', level: 35, icon: 'bi-filetype-cpp' },
-    { name: 'Django + PostgreSQL', level: 47, icon: 'bi-database' },
-    { name: 'Angular / Ionic', level: 25, icon: 'bi-braces' },
-    { name: 'IoT Architecture', level: 50, icon: 'bi-cloud-check' }
+export class SkillsComponent {
+  groups = signal<SkillGroup[]>([
+    {
+      title: 'Front-end',
+      icon: 'bi-window-stack',
+      skills: [
+        { name: 'HTML / CSS / JavaScript', icon: 'bi-filetype-html' },
+        { name: 'Angular', icon: 'bi-braces' },
+        { name: 'Ionic', icon: 'bi-phone' },
+        { name: 'Páginas de alta conversão', icon: 'bi-graph-up-arrow' }
+      ]
+    },
+    {
+      title: 'Back-end & Dados',
+      icon: 'bi-database',
+      skills: [
+        { name: 'Python / Django', icon: 'bi-filetype-py' },
+        { name: 'Node.js', icon: 'bi-filetype-js' },
+        { name: 'PostgreSQL', icon: 'bi-database-fill' },
+        { name: 'APIs REST e webhooks', icon: 'bi-plug' }
+      ]
+    },
+    {
+      title: 'Infra & Automação',
+      icon: 'bi-hdd-network',
+      skills: [
+        { name: 'Linux / VPS', icon: 'bi-terminal' },
+        { name: 'Docker', icon: 'bi-box-seam' },
+        { name: 'CI/CD (GitHub Actions)', icon: 'bi-git' },
+        { name: 'n8n', icon: 'bi-diagram-3' }
+      ]
+    },
+    {
+      title: 'Vendas Online',
+      icon: 'bi-cart-check',
+      skills: [
+        { name: 'Checkout e pagamentos', icon: 'bi-credit-card' },
+        { name: 'Funis (front, upsell, downsell)', icon: 'bi-funnel' },
+        { name: 'Tracking e UTMs', icon: 'bi-bullseye' },
+        { name: 'Segurança e monitoramento', icon: 'bi-shield-check' }
+      ]
+    }
   ]);
 
   softSkills = signal<Skill[]>([
-    { name: 'Comunicação', level: 98, icon: 'bi-chat-dots' },
-    { name: 'Proatividade', level: 98, icon: 'bi-lightning-charge' },
-    { name: 'Comprometimento', level: 98, icon: 'bi-award' },
-    { name: 'Pontualidade', level: 90, icon: 'bi-clock-history' }
+    { name: 'Comunicação', icon: 'bi-chat-dots' },
+    { name: 'Proatividade', icon: 'bi-lightning-charge' },
+    { name: 'Comprometimento', icon: 'bi-award' },
+    { name: 'Liderança de time', icon: 'bi-people' }
   ]);
-
-  constructor(private el: ElementRef) {}
-
-  ngOnInit() {
-    // Check inicial caso a página já carregue em cima da seção
-    this.checkScroll();
-  }
-
-  // 2. Ouvinte de Scroll nativo do Angular
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    this.checkScroll();
-  }
-
-  checkScroll() {
-    const componentPosition = this.el.nativeElement.offsetTop;
-    const scrollPosition = window.pageYOffset + window.innerHeight;
-
-    // Se o scroll chegar na seção, ativa a animação das barras
-    if (scrollPosition > componentPosition + 100) {
-      this.barsAnimated.set(true);
-    }
-  }
 }
